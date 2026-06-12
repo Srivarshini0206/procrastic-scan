@@ -1,142 +1,90 @@
-Here's a clean and professional `README.md` template for your **Procrastic Scan** project.
+# ProcrastiScan AI
 
-# 🚀 Procrastic Scan
+ProcrastiScan AI is an AI-powered productivity assistant that helps users identify procrastination patterns, assess task urgency, and get a short action plan for moving forward.
 
-Procrastic Scan is an AI-powered productivity assistant designed to help users identify procrastination patterns, analyze tasks, and receive actionable suggestions for improving focus and time management.
+## Features
 
-## 📌 Features
+- AI-powered productivity analysis for avoided tasks
+- Local AI inference with Ollama
+- BYOK cloud inference with Groq or Gemini
+- Custom model names for every provider
+- Streamlit web interface
+- Session-only token entry from the sidebar
 
-* 📝 Analyze user tasks and productivity habits
-* 🤖 AI-generated suggestions using the Groq API
-* ⚡ Fast response generation with Llama models
-* 🎯 Helps users stay focused and organized
-* 🌐 Simple and interactive web interface built with Streamlit
+## AI Provider Options
 
----
+The app supports three inference modes from the sidebar:
 
-## 🛠️ Tech Stack
+- Local AI (Ollama): runs on the user's machine. Install Ollama, start it, and pull a model such as `llama3.2`.
+- Groq BYOK: users paste their own Groq API token or set `GROQ_API_KEY` in `.env`.
+- Gemini BYOK: users paste their own Gemini API token or set `GEMINI_API_KEY` in `.env`.
 
-* **Python 3.x**
-* **Streamlit**
-* **Groq API**
-* **python-dotenv**
-* **Requests**
-* **Pandas** (if used)
+Tokens entered in the sidebar are used only for that Streamlit session.
 
----
+## Tech Stack
 
-## 📂 Project Structure
+- Python
+- Streamlit
+- Ollama Python SDK
+- Groq Python SDK
+- Google Generative AI SDK
+- python-dotenv
 
-```text
-procrastic-scan/
-│── app.py
-│── requirements.txt
-│── .env
-│── README.md
-│── assets/
-│── data/
-└── other project files
-```
+## Installation
 
----
-
-## ⚙️ Installation
-
-### 1. Clone the repository
-
-```bash
-git clone https://gitlab.com/your-username/procrastic-scan.git
-cd procrastic-scan
-```
-
-### 2. Create a virtual environment
-
-**Windows**
+Create a virtual environment:
 
 ```bash
 python -m venv venv
 venv\Scripts\activate
 ```
 
-**Linux / macOS**
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 3. Install dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
+## Optional Environment Variables
 
-## 🔑 Environment Variables
-
-Create a `.env` file in the project root and add:
+Create a `.env` file in the project root if you want default BYOK tokens available without pasting them into the sidebar:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Replace `your_groq_api_key` with your actual Groq API key.
+The `.env` file is ignored by Git.
 
----
+## Ollama Setup
 
-## ▶️ Running the Application
+Install and start Ollama, then pull the default local model:
+
+```bash
+ollama pull llama3.2
+```
+
+You can enter any locally installed Ollama model name in the app sidebar.
+
+## Run The App
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser.
+Open the local Streamlit URL shown in the terminal.
 
----
+## Project Structure
 
-## 📸 Screenshots
+```text
+procrastic scan/
+|-- app.py
+|-- requirements.txt
+|-- README
+|-- .env
+|-- .gitignore
+```
 
-Add screenshots of your application here.
+## Author
 
-Example:
-
-* Home Page
-* Analysis Result
-* AI Suggestions
-
----
-
-## 📈 Future Improvements
-
-* User authentication
-* Progress tracking dashboard
-* Task history
-* Personalized productivity insights
-* Export reports as PDF
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome.
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Commit your changes.
-4. Push the branch.
-5. Open a Merge Request.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-## 👩‍💻 Author
-
-**Srivarshini**
-
-Built as an AI-powered productivity assistant using Python, Streamlit, and Groq.
+Built by Bharath & Varshini.
